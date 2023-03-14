@@ -48,7 +48,7 @@ spec:
   selector:
     app: malta
 ---
-apiVersion: networking.k8s.io/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   annotations:
@@ -74,10 +74,10 @@ spec:
   - host: malta.kaptik.com  # <----- replace this as per your host name for which the SSL certtficate is available in ACM
     http:
       paths:
-      - backend:
-          serviceName: ssl-redirect
-          servicePort: use-annotation
-        path: /*
-      - backend:
-          serviceName: malta
-          servicePort: 8822
+      - pathType: Prefix
+        path: /grpc
+        backend:
+          service:
+            name: malta
+            port: 
+              number: 8822
