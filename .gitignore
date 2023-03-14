@@ -1,0 +1,12 @@
+.env
+
+venv/
+data/
+
+**/.DS_Store
+*.pyc
+*.feather
+*.parquet
+*.arrow
+*.egg-info
+.vscode/settings.json

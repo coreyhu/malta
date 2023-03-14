@@ -1,0 +1,28 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+repos:
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.3.0
+    hooks:
+     -   id: trailing-whitespace
+     -   id: end-of-file-fixer
+     -   id: check-added-large-files
+         args: ['--maxkb=1024']
+# -   repo: https://github.com/datarootsio/databooks
+#     rev: 1.0.5
+#     hooks:
+#     -   id: databooks-meta
+#         args: ['--rm-outs', '--overwrite']
+# -   repo: https://github.com/nbQA-dev/nbQA
+#     rev: 1.6.3
+#     hooks:
+#     -   id: nbqa-yapf
+#         args: ["--recursive", "--in-place", "--style", ".style.yapf", "demos"]
+#         verbose: true
+
+-   repo: https://github.com/google/yapf
+    rev: v0.31.0
+    hooks:
+    -   id: yapf
+        args: ["--recursive", "--in-place", "--style", ".style.yapf", "src"]
+        verbose: true
