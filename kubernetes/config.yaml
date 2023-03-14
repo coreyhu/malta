@@ -20,7 +20,7 @@ spec:
         app: malta
     spec:
       containers:
-      - name: malta_instance
+      - name: malta-instance
         image: 553593639791.dkr.ecr.us-west-1.amazonaws.com/malta
         imagePullPolicy: Always
         ports:
