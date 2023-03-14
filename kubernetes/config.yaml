@@ -1,0 +1,83 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: malta
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: malta
+  namespace: malta
+spec:
+  selector:
+    matchLabels:
+      app: malta
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: malta
+    spec:
+      containers:
+      - name: malta_instance
+        image: 553593639791.dkr.ecr.us-west-1.amazonaws.com/malta
+        imagePullPolicy: Always
+        ports:
+        - name: flight-server
+          containerPort: 8822
+        env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+      restartPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: malta
+  namespace: malta
+spec:
+  # bypass kube-proxy
+  ports:
+  - port: 8822
+    protocol: TCP
+    targetPort: 8822
+  clusterIP: None
+  selector:
+    app: malta
+---
+apiVersion: networking.k8s.io/v1beta1
+kind: Ingress
+metadata:
+  annotations:
+    alb.ingress.kubernetes.io/actions.ssl-redirect: '{"Type": "redirect", "RedirectConfig":
+      { "Protocol": "HTTPS", "Port": "443", "StatusCode": "HTTP_301"}}'
+    alb.ingress.kubernetes.io/backend-protocol-version: GRPC
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/subnets: subnet-08e01eef06dac33aa, subnet-0abcda7a26c3e46fd   # <----- replace this with the Private Subnets within the VPC in which the EKS cluster exists
+    alb.ingress.kubernetes.io/security-groups: sg-075ae95168d019c5a  # <----- replace this with a security group id within the VPC where the EKS cluster exists. Make sure that this security group is allowed to access
+    alb.ingress.kubernetes.io/healthcheck-path: /                                 #the EKS worker nodes
+    alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-1:553593639791:certificate/267bc57e-8fe9-4c7a-8536-04c370065966  #<----- replace this with the ACM certificate ARN for the DNS hostname used
+  labels:
+    app: malta
+    environment: dev
+  name: malta
+  namespace: malta
+spec:
+  rules:
+  - host: malta.kaptik.com  # <----- replace this as per your host name for which the SSL certtficate is available in ACM
+    http:
+      paths:
+      - backend:
+          serviceName: ssl-redirect
+          servicePort: use-annotation
+        path: /*
+      - backend:
+          serviceName: malta
+          servicePort: 8822
