@@ -4,7 +4,7 @@ venv/
 data/
 build/
 dist/
-app/*.whl
+**.whl
 
 **/.DS_Store
 *.pyc
