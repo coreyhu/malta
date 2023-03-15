@@ -4,6 +4,18 @@ kind: Namespace
 metadata:
   name: malta
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: efs-claim
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: efs-sc
+  resources:
+    requests:
+      storage: 5Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -23,6 +35,9 @@ spec:
       - name: malta-container
         image: 553593639791.dkr.ecr.us-west-1.amazonaws.com/malta
         imagePullPolicy: Always
+        volumeMounts:
+          - name: malta-efs
+            mountPath: /data
         ports:
         - name: flight-server
           containerPort: 8822
@@ -32,6 +47,10 @@ spec:
             fieldRef:
               fieldPath: status.podIP
       restartPolicy: Always
+  volumes:
+      - name: malta-efs
+        persistentVolumeClaim:
+          claimName: efs-claim
 ---
 apiVersion: v1
 kind: Service
