@@ -46,11 +46,11 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: status.podIP
-      restartPolicy: Always
-  volumes:
+      volumes:
       - name: malta-efs
         persistentVolumeClaim:
           claimName: efs-claim
+      restartPolicy: Always
 ---
 apiVersion: v1
 kind: Service
