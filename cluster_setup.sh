@@ -30,6 +30,7 @@ aws iam create-policy \
     --policy-document file://iam_policy.json
 
 ## Create IAM Service Account
+eksctl delete iamserviceaccount --cluster $CLUSTER_NAME --name=aws-load-balancer-controller
 eksctl create iamserviceaccount \
   --cluster=$CLUSTER_NAME \
   --namespace=kube-system \
@@ -66,6 +67,7 @@ aws iam create-policy \
     --policy-name AmazonEKS_EFS_CSI_Driver_Policy \
     --policy-document file://iam-policy-example.json
 
+eksctl delete iamserviceaccount --cluster $CLUSTER_NAME --name=efs-csi-controller-sa
 eksctl create iamserviceaccount \
     --cluster $CLUSTER_NAME \
     --namespace kube-system \
