@@ -78,11 +78,11 @@ metadata:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
     kubernetes.io/ingress.class: alb
-    alb.ingress.kubernetes.io/subnets: subnet-08e01eef06dac33aa, subnet-0abcda7a26c3e46fd   # <----- replace this with the Private Subnets within the VPC in which the EKS cluster exists
-    alb.ingress.kubernetes.io/security-groups: sg-075ae95168d019c5a  # <----- replace this with a security group id within the VPC where the EKS cluster exists. Make sure that this security group is allowed to access
+    alb.ingress.kubernetes.io/subnets: subnet-05f8268a19c8c27a7, subnet-08d6fdb5a6196b4aa   # <----- replace this with the Private Subnets within the VPC in which the EKS cluster exists
+    alb.ingress.kubernetes.io/security-groups: sg-085486b1a2792deeb  # <----- replace this with a security group id within the VPC where the EKS cluster exists. Make sure that this security group is allowed to access
     alb.ingress.kubernetes.io/healthcheck-path: /                                 #the EKS worker nodes
     alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-1:553593639791:certificate/267bc57e-8fe9-4c7a-8536-04c370065966  #<----- replace this with the ACM certificate ARN for the DNS hostname used
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-1:553593639791:certificate/5d2cc37e-776a-4e91-b837-636978e768ae  #<----- replace this with the ACM certificate ARN for the DNS hostname used
   labels:
     app: malta
     environment: dev
