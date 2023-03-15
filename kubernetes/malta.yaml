@@ -8,6 +8,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: efs-claim
+  namespace: malta
 spec:
   accessModes:
     - ReadWriteMany
