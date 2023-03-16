@@ -75,8 +75,8 @@ class FlightServer(flight.FlightServerBase):
 
     def _get_flight_names(self):
         return [
-            file_info[:-len(FILE_EXT)]
-            for file_info in glob("*.arrow", root_dir=self._data_repo)
+            file_info.split("/")[-1][:-len(FILE_EXT)]
+            for file_info in glob("*.arrow")
         ]
 
     def list_flights(self, context, criteria):
