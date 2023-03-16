@@ -34,7 +34,7 @@ spec:
     spec:
       containers:
       - name: malta-container
-        image: 553593639791.dkr.ecr.us-west-1.amazonaws.com/malta:latest
+        image: 553593639791.dkr.ecr.us-west-1.amazonaws.com/malta:latest-amd64
         imagePullPolicy: Always
         volumeMounts:
           - name: malta-efs
