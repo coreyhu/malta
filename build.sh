@@ -12,12 +12,14 @@ ECR_REPO_URL=553593639791.dkr.ecr.us-west-1.amazonaws.com/$PACKAGE_NAME
 aws ecr get-login-password --region us-west-1 --no-cli-auto-prompt | docker login --username AWS --password-stdin 553593639791.dkr.ecr.us-west-1.amazonaws.com
 
 # # Build for ARM64 
-docker build --platform=linux/arm64 -t $ECR_REPO_URL:$VERSION-arm64 -t $ECR_REPO_URL:latest-arm64 .
-docker push $ECR_REPO_URL:$VERSION-arm64
+# docker build --platform=linux/arm64 -t $ECR_REPO_URL:$VERSION-arm64 -t $ECR_REPO_URL:latest-arm64 .
+# docker push $ECR_REPO_URL:$VERSION-arm64
+# docker push $ECR_REPO_URL:latest-arm64
 
 # # Build for AMD64
 docker build --platform=linux/amd64 -t $ECR_REPO_URL:$VERSION-amd64 -t $ECR_REPO_URL:latest-amd64 .
 docker push $ECR_REPO_URL:$VERSION-amd64
+docker push $ECR_REPO_URL:latest-amd64
 
 # Try Docker BuildX
 # docker buildx build \
