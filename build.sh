@@ -4,8 +4,8 @@ rm -r ./app/dist
 pip3 install build
 python3 -m build --wheel . -o ./app/dist
 
-path=$(ls app/dist/malta-*.whl)
-VERSION=echo $path | cut -d "-" -f 2
+WHL_PATH=$(ls app/dist/malta-*.whl)
+VERSION=$(echo $WHL_PATH | cut -d "-" -f 2)
 
 aws ecr get-login-password --region us-west-1 --no-cli-auto-prompt | docker login --username AWS --password-stdin 553593639791.dkr.ecr.us-west-1.amazonaws.com
 
