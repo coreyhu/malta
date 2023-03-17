@@ -61,9 +61,9 @@ metadata:
 spec:
   # bypass kube-proxy
   ports:
-  - port: 8822
+  - port: 8822 # port exposed outside of cluster
     protocol: TCP
-    targetPort: 8822
+    targetPort: 8822 # internal port used by cluster to route traffic. Should be same as containerPort
   clusterIP: None
   selector:
     app: malta
