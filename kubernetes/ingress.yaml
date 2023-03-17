@@ -24,8 +24,8 @@ spec:
   - host: malta.kaptik.com  # <----- replace this as per your host name for which the SSL certtficate is available in ACM
     http:
       paths:
-      - pathType: Prefix
-        path: /grpc
+      - pathType: ImplementationSpecific
+        path: /
         backend:
           service:
             name: malta
