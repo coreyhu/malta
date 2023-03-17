@@ -21,18 +21,25 @@ metadata:
   namespace: malta
 spec:
   rules:
-  - host: malta.kaptik.com  # <----- replace this as per your host name for which the SSL certtficate is available in ACM
+  - host: malta.sterai.com  # <----- replace this as per your host name for which the SSL certtficate is available in ACM
     http:
       paths:
+      # - path: /*
+      #   pathType: ImplementationSpecific
+      #   backend:
+      #     service:
+      #       name: ssl-redirect
+      #       port:
+      #         name: use-annotation
       - path: /
-        pathType: Prefix
+        pathType: Exact
         backend:
           service:
-            name: ssl-redirect
-            port:
-              name: use-annotation
-      - path: /
-        pathType: ImplementationSpecific      
+            name: grpcserver
+            port: 
+              name: grpcserver-port
+      - path: /test
+        pathType: Prefix      
         backend:
           service:
             name: malta
