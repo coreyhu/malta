@@ -19,7 +19,6 @@ aws ecr get-login-password --region us-west-1 --no-cli-auto-prompt | docker logi
 # # Build for AMD64
 docker build --platform=linux/amd64 -t $ECR_REPO_URL:$VERSION -t $ECR_REPO_URL:latest .
 docker push $ECR_REPO_URL:latest
-docker push $ECR_REPO_URL:$VERSION
 
 # Try Docker BuildX
 # docker buildx build \
