@@ -80,6 +80,7 @@ class FlightServer(flight.FlightServerBase):
         ]
 
     def list_flights(self, context, criteria):
+        print("Listing flights")
         for ds_name in self._get_flight_names():
             yield self._make_flight_info(ds_name)
 
