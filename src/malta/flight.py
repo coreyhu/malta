@@ -39,7 +39,7 @@ class FlightServer(flight.FlightServerBase):
         **kwargs
     ):
         port = port or DATA_SERVER_PORT
-        location = f"grpc://0.0.0.0:{port}"
+        location = f"grpc://localhost:{port}"
 
         super().__init__(location, **kwargs)
         self._location = location
