@@ -7,4 +7,4 @@ ENV PYTHONUNBUFFERED=1
 ENV MALTA_SERVER_DATA_REPO_URI=/data/datasets
 
 EXPOSE 8822
-CMD [ "python", "./app/malta_server.py"]
+CMD [ "python", "/app/malta_server.py"]
