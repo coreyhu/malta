@@ -8,8 +8,8 @@ metadata:
     alb.ingress.kubernetes.io/ssl-redirect: '443'
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/subnets: subnet-0cea9ef0550ac06e0,subnet-0fc0cf701a6864d5a   # <----- replace this with the Private Subnets within the VPC in which the EKS cluster exists
-    alb.ingress.kubernetes.io/security-groups: sg-0dc593da74e52b9ca  # <----- replace this with a security group id within the VPC where the EKS cluster exists. Make sure that this security group is allowed to access
+    alb.ingress.kubernetes.io/subnets: subnet-084bb923c5aee3994,subnet-0f8093a0524987b9f   # <----- replace this with the Private Subnets within the VPC in which the EKS cluster exists
+    alb.ingress.kubernetes.io/security-groups: sg-0bddbb03fbd3fcd9f  # <----- replace this with a security group id within the VPC where the EKS cluster exists. Make sure that this security group is allowed to access
     alb.ingress.kubernetes.io/manage-backend-security-group-rules: "true"
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-1:553593639791:certificate/027fda7a-0f60-4726-bf88-7b2d0123a85c  #<----- replace this with the ACM certificate ARN for the DNS hostname used
     external-dns.alpha.kubernetes.io/hostname: malta.sterai.com
