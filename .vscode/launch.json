@@ -16,10 +16,24 @@
             "name": "Python: Start Data Server",
             "type": "python",
             "request": "launch",
-            "program": "${workspaceFolder}/demos/start_data_server.py",
-            "cwd": "${workspaceFolder}/demos/",
+            "program": "${workspaceFolder}/app/malta_server.py",
+            "cwd": "${workspaceFolder}/app/",
             "console": "integratedTerminal",
             "justMyCode": false
-        }
+        },
+        {
+            "name": "Python C++ Debug",
+            "type": "pythoncpp",
+            "request": "launch",
+            "pythonLaunchName": "Python: Start Data Server",
+            "cppAttachName": "(GDB) Attach",
+          },
+          {
+            "name": "(GDB) Attach",
+            "type": "cppdbg",
+            "request": "attach",
+            "processId": ""
+          },
+
     ]
 }
