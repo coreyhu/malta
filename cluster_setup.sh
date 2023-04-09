@@ -4,12 +4,12 @@
 # 1. Env Setup
 AWS_ACCOUNT_ID=553593639791
 CLUSTER_NAME=malta
-REGION=us-west-1
-VPC_ID=vpc-0caed7993a5fcb93b
-EFS_ID=fs-06e21eaeff1812b06
+REGION=us-west-2
+VPC_ID=vpc-0dc60cc647e48c514
+EFS_ID=fs-02db33f2d21aebb4d
 
-PRIVATE_SUBNET_1="subnet-0f8093a0524987b9f"
-PRIVATE_SUBNET_2="subnet-084bb923c5aee3994"
+PRIVATE_SUBNET_1="subnet-0f1712356dfdc29a6"
+PRIVATE_SUBNET_2="subnet-087e1c549721af3c5"
 
 # Get VPC CIDR Range
 CIDR_RANGE=$(aws ec2 describe-vpcs \
@@ -143,5 +143,3 @@ aws efs create-mount-target \
 
 kubectl get pod -n kube-system -l "app.kubernetes.io/name=aws-efs-csi-driver,app.kubernetes.io/instance=aws-efs-csi-driver"
 
-## Create EFS
-curl -O https://raw.githubusercontent.com/kubernetes-sigs/aws-efs-csi-driver/master/examples/kubernetes/dynamic_provisioning/specs/storageclass.yaml

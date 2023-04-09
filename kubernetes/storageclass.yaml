@@ -31,4 +31,4 @@ spec:
   storageClassName: efs-sc
   csi:
     driver: efs.csi.aws.com
-    volumeHandle: fs-06e21eaeff1812b06
+    volumeHandle: fs-02db33f2d21aebb4d

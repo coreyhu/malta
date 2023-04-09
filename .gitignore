@@ -4,7 +4,7 @@ venv
 venv/
 data/
 build/
-
+dist/
 
 
 **/.DS_Store

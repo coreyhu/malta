@@ -36,7 +36,7 @@ spec:
     spec:
       containers:
       - name: malta-container
-        image: 553593639791.dkr.ecr.us-west-1.amazonaws.com/malta:latest
+        image: 553593639791.dkr.ecr.us-west-2.amazonaws.com/malta:latest
         imagePullPolicy: Always
         resources:
           requests:

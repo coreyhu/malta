@@ -67,4 +67,4 @@ spec:
             - --txt-owner-id=external-dns
           env:
             - name: AWS_DEFAULT_REGION
-              value: us-west-1 # change to region where EKS is installed
+              value: us-west-2 # change to region where EKS is installed
