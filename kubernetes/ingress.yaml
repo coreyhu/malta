@@ -7,7 +7,7 @@ metadata:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/subnets: subnet-0982841ab089c3b99,subnet-06b7876645ab7520f   # <----- replace this with the Private Subnets within the VPC in which the EKS cluster exists
+    alb.ingress.kubernetes.io/subnets: subnet-0982841ab089c3b99,subnet-087e1c549721af3c5   # <----- replace this with the Private Subnets within the VPC in which the EKS cluster exists
     alb.ingress.kubernetes.io/security-groups: sg-099ac478cb444d610  # <----- replace this with a security group id within the VPC where the EKS cluster exists. Make sure that this security group is allowed to access
     alb.ingress.kubernetes.io/manage-backend-security-group-rules: "true"
     alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
