@@ -8,7 +8,7 @@ from typing import List
 import pyarrow as pa
 import pyarrow.flight as flight
 
-from malta import DATA_SERVER_PORT, DATA_REPO_URI
+from malta import DATA_SERVER_HOST, DATA_SERVER_PORT, DATA_REPO_URI
 from kaptik.utils import deserialize, serialize
 
 FILE_EXT = ".arrow"
@@ -39,7 +39,7 @@ class FlightServer(flight.FlightServerBase):
         **kwargs
     ):
         port = port or DATA_SERVER_PORT
-        location = f"grpc://localhost:{port}"
+        location = f"grpc://{DATA_SERVER_HOST}:{port}"
 
         super().__init__(location, **kwargs)
         self._location = location
