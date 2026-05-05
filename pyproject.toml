@@ -31,5 +31,5 @@ repository = "https://github.com/coreyhu/malta"
 [project.optional-dependencies]
 dev = [
   'pre-commit>=3.0.0',
-  'yapf>=0.32.0'
+  'yapf>=0.43.0'
 ]
